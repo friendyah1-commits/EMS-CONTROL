@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMS Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">EMS</div>
+        <div>
+          <h1>EMS Control</h1>
+          <p>Emergency Transport Dispatch</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active">통합 관제</button>
+        <button class="nav-item">배차 현황</button>
+        <button class="nav-item">대기 차량</button>
+        <button class="nav-item">이송 기록</button>
+        <button class="nav-item">설정</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>관제 통합 화면</h2>
+          <p id="nowText">현재 시간 불러오는 중...</p>
+        </div>
+        <button class="primary-btn">새 배차 등록</button>
+      </header>
+
+      <section class="hero-grid">
+        <div class="card status-card">
+          <span class="card-label">실시간 상태</span>
+          <h3>가동 차량 4대</h3>
+          <p>현재 출동 2대 / 대기 2대</p>
+        </div>
+        <div class="card status-card">
+          <span class="card-label">금일 이송</span>
+          <h3>12건</h3>
+          <p>응급 5건 · 일반 7건</p>
+        </div>
+        <div class="card status-card">
+          <span class="card-label">주의 알림</span>
+          <h3>1건</h3>
+          <p>서울산보람병원 복귀 요청 대기</p>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card large-card">
+          <div class="section-title-row">
+            <h3>배차 현황</h3>
+            <span class="pill pill-green">실시간</span>
+          </div>
+          <div class="dispatch-list" id="dispatchList"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title-row">
+            <h3>대기 차량</h3>
+            <span class="pill">2대</span>
+          </div>
+          <ul class="vehicle-list">
+            <li><strong>EMS-01</strong><span>중환자실 앞 대기</span></li>
+            <li><strong>EMS-04</strong><span>사무실 복귀 완료</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="section-title-row">
+            <h3>당직 메모</h3>
+          </div>
+          <textarea class="memo" placeholder="관제 메모를 입력하세요..."></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
